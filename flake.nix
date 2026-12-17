@@ -10,7 +10,7 @@
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
       # version. Also doubles as the revision tag on the repo with a 'v' prefix
-      version = "0.16.3";
+      version = "1.0.103";
     in
     {
       packages = forAllSystems (
@@ -46,7 +46,7 @@
             owner = "Kvan7";
             repo = "Exiled-Exchange-2";
             rev = "v${version}";
-            hash = "sha256-yGP9u4lidmzKJgryW1oS5ooZ2OUdtZ5afy9RtAEUQZI="; # fill in
+            hash = "sha256-2sn5okdl9JyhEu18LpG86L3tqjXplwOfYUbe+6aN2lg="; # fill in
           };
 
           renderer = pkgs.buildNpmPackage {
@@ -54,11 +54,8 @@
             inherit version src;
             sourceRoot = "source/renderer";
 
-            npmDepsHash = "sha256-xFIvx5K9ZUMhpgmAnKiNxuGSBHlf8UdXBVXCsZDlcnQ=";
+            npmDepsHash = "sha256-RB0c1rpp88Fgq1hR/gzoaD78eMqT+Cu3gY/Zq0O2UQg=";
 
-            preBuild = ''
-              npm run make-index-files  
-            '';
             npmBuildScript = "build"; # vue-tsc --noEmit && vite build
 
             installPhase = ''
@@ -71,7 +68,7 @@
             inherit version src;
             sourceRoot = "source/main";
 
-            npmDepsHash = "sha256-goAtiS7vF6rtwdkImtLa/wXL9DARsf7vcKhbGSjgBeo=";
+            npmDepsHash = "sha256-Z/w5bHV3mh0P+QUu0cd2IMFg0uPKHXS+Y6o6KfRTsJY=";
             npmBuildScript = "build"; # tsc --noEmit && node build/script.mjs --prod
             env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
             env.ELECTRON_OVERRIDE_DIST_PATH = "${pkgs.electron}/bin";
